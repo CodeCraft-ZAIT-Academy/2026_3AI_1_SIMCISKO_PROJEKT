@@ -1,1 +1,28 @@
-<p>recipe-card works!</p>
+<article class="card recipe">
+    <div class="recipe-top">
+      <h2>{{ recipe().name }}</h2>
+      <span class="pill kcal">{{ recipe().caloriesPerServing }} kcal / porcia</span>
+    </div>
+  
+    <p class="muted">{{ recipe().description }}</p>
+    <p class="meta">⏱ {{ recipe().durationMinutes }} min</p>
+  
+    <div class="scaler">
+      <span>Porcie</span>
+      <button class="btn secondary small" (click)="change(-1)" aria-label="Menej porcií">−</button>
+      <strong>{{ servings() }}</strong>
+      <button class="btn secondary small" (click)="change(1)" aria-label="Viac porcií">+</button>
+      <span class="muted">· spolu {{ recipe().caloriesPerServing * servings() | number: '1.0-0' }} kcal</span>
+    </div>
+  
+    <ul class="ingredients">
+      @for (ing of recipe().ingredients; track $index) {
+        <li>
+          <span>{{ ing.name }}</span>
+          <b>{{ ing.amount * factor() | number: '1.0-1' }} {{ ing.unit }}</b>
+        </li>
+      }
+    </ul>
+  
+    <button class="btn danger small" (click)="remove.emit(recipe().id!)">Zmazať</button>
+  </article>

@@ -1,1 +1,42 @@
-<p>recipe-form works!</p>
+<form class="card form" (ngSubmit)="submit()">
+    <h2>Nový recept</h2>
+  
+    <div class="form-grid">
+      <div class="wide">
+        <label for="name">Názov</label>
+        <input id="name" name="name" [(ngModel)]="draft.name" required />
+      </div>
+      <div>
+        <label for="servings">Porcie</label>
+        <input id="servings" name="servings" type="number" min="1" [(ngModel)]="draft.servings" />
+      </div>
+      <div>
+        <label for="kcal">kcal / porcia</label>
+        <input id="kcal" name="kcal" type="number" min="0" [(ngModel)]="draft.caloriesPerServing" />
+      </div>
+      <div>
+        <label for="dur">Čas (min)</label>
+        <input id="dur" name="dur" type="number" min="0" [(ngModel)]="draft.durationMinutes" />
+      </div>
+      <div class="full">
+        <label for="desc">Popis</label>
+        <input id="desc" name="desc" [(ngModel)]="draft.description" />
+      </div>
+    </div>
+  
+    <h3>Suroviny (pre {{ draft.servings }} porcie)</h3>
+    @for (ing of draft.ingredients; track $index) {
+      <div class="ing-row">
+        <input [name]="'n' + $index" placeholder="Surovina" [(ngModel)]="ing.name" />
+        <input [name]="'a' + $index" type="number" min="0" step="any" [(ngModel)]="ing.amount" />
+        <input [name]="'u' + $index" placeholder="jednotka" [(ngModel)]="ing.unit" />
+        <button type="button" class="btn danger small" (click)="removeIngredient($index)">✕</button>
+      </div>
+    }
+    <button type="button" class="btn secondary small" (click)="addIngredient()">+ Pridať surovinu</button>
+  
+    <div class="actions">
+      <button class="btn" type="submit" [disabled]="!draft.name.trim()">Uložiť recept</button>
+      <button class="btn secondary" type="button" (click)="cancel.emit()">Zrušiť</button>
+    </div>
+  </form>

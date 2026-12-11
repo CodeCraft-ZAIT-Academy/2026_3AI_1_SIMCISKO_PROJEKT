@@ -1,0 +1,37 @@
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.9rem 1.5rem;
+    background: #fff;
+    border-bottom: 1px solid #dde5da;
+  }
+  .brand {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #1f2a1f;
+    text-decoration: none;
+  }
+  .brand span {
+    color: #3f9142;
+  }
+  nav {
+    display: flex;
+    gap: 0.4rem;
+  }
+  nav a {
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #5d6b5d;
+    font-weight: 600;
+  }
+  nav a:hover {
+    background: #f4f7f2;
+  }
+  nav a.active {
+    background: #3f9142;
+    color: #fff;
+  }

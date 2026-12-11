@@ -1,1 +1,9 @@
-<p>recipe-list works!</p>
+@if (recipes().length) {
+    <div class="grid">
+      @for (r of recipes(); track r.id) {
+        <app-recipe-card [recipe]="r" (remove)="remove.emit($event)" />
+      }
+    </div>
+  } @else {
+    <p class="muted">Nič sa nenašlo. Skús pridať nový recept.</p>
+  }

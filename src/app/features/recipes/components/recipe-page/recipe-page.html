@@ -1,1 +1,24 @@
-<p>recipe-page works!</p>
+<div class="page-head">
+    <h1>Recepty</h1>
+    <div class="tools">
+      <input
+        type="search"
+        placeholder="Hľadať recept alebo surovinu…"
+        [value]="search()"
+        (input)="onSearch($event)"
+      />
+      <button class="btn" (click)="showForm.set(!showForm())">
+        {{ showForm() ? 'Zavrieť' : '+ Nový recept' }}
+      </button>
+    </div>
+  </div>
+  
+  @if (service.error()) {
+    <div class="alert">{{ service.error() }}</div>
+  }
+  
+  @if (showForm()) {
+    <app-recipe-form (save)="onSave($event)" (cancel)="showForm.set(false)" />
+  }
+  
+  <app-recipe-list [recipes]="filtered()" (remove)="onRemove($event)" />
